@@ -1,0 +1,14 @@
+services:
+  worker:
+    image: chat-java-stream-worker:local
+    build: !override
+      context: ../java
+    environment: !override
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      SERVER_ADDRESS: 0.0.0.0
+      WORKER_STATE_DIR: /app/state
+    volumes:
+      - java-worker-state:/app/state
+
+volumes:
+  java-worker-state:

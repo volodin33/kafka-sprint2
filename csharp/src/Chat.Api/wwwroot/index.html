@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Чат</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <p class="hint">Панели независимы: у каждой свой WebSocket, история и блокировки. Собеседник панели — другая панель.</p>
+  </header>
+
+  <main class="panels">
+    <section class="panel" data-user="Alice">
+      <div class="panel-head">
+        <span class="avatar">A</span>
+        <div class="who">
+          <strong>Alice</strong>
+          <span class="peer">собеседник: Hatter</span>
+        </div>
+        <span class="status status-off">отключено</span>
+        <button type="button" class="connect-btn">Подключить</button>
+      </div>
+      <div class="history" aria-live="polite"></div>
+      <div class="blocks-row">
+        <button type="button" class="block-btn">Заблокировать Hatter</button>
+        <span class="blocks-state">Блокировок нет</span>
+      </div>
+      <form class="send-form">
+        <input type="text" class="message-input" placeholder="Сообщение для Hatter…" autocomplete="off">
+        <button type="submit">Отправить</button>
+      </form>
+    </section>
+
+    <section class="panel" data-user="Hatter">
+      <div class="panel-head">
+        <span class="avatar">H</span>
+        <div class="who">
+          <strong>Hatter</strong>
+          <span class="peer">собеседник: Alice</span>
+        </div>
+        <span class="status status-off">отключено</span>
+        <button type="button" class="connect-btn">Подключить</button>
+      </div>
+      <div class="history" aria-live="polite"></div>
+      <div class="blocks-row">
+        <button type="button" class="block-btn">Заблокировать Alice</button>
+        <span class="blocks-state">Блокировок нет</span>
+      </div>
+      <form class="send-form">
+        <input type="text" class="message-input" placeholder="Сообщение для Alice…" autocomplete="off">
+        <button type="submit">Отправить</button>
+      </form>
+    </section>
+  </main>
+
+  <section class="common">
+    <div class="card">
+      <h2>Словарь цензуры</h2>
+      <div class="dict-current">Загрузка…</div>
+      <div class="dict-edit">
+        <label>Версия <input type="number" class="dict-version" min="1" step="1"></label>
+        <label>Слова <textarea class="dict-words" rows="3" placeholder="через запятую, например: spam, spoiler"></textarea></label>
+        <button type="button" class="dict-save">Сохранить словарь</button>
+      </div>
+    </div>
+
+    <div class="card log-card">
+      <h2>Журнал</h2>
+      <div class="log" aria-live="polite"></div>
+      <div class="log-actions">
+        <button type="button" class="clear-log">Очистить журнал</button>
+        <button type="button" class="clear-histories">Очистить истории</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

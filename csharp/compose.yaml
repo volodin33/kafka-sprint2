@@ -1,0 +1,72 @@
+name: yandex-kafka-sprint1
+
+services:
+  kafka:
+    image: apache/kafka:4.1.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CHAT_KAFKA_PORT:-9092}:9092"
+    environment:
+      CLUSTER_ID: "3tv6I_mETdecHU2yzXFRfQ"
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:29093"
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_LISTENERS: CONTROLLER://:29093,INTERNAL://:29092,HOST://:9092
+      KAFKA_ADVERTISED_LISTENERS: "INTERNAL://kafka:29092,HOST://127.0.0.1:${CHAT_KAFKA_PORT:-9092}"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_DEFAULT_REPLICATION_FACTOR: "1"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_SHARE_COORDINATOR_STATE_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_SHARE_COORDINATOR_STATE_TOPIC_MIN_ISR: "1"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD", "/opt/kafka/bin/kafka-topics.sh", "--bootstrap-server", "kafka:29092", "--list"]
+      interval: 5s
+      timeout: 10s
+      start_period: 20s
+      retries: 12
+
+  worker:
+    build:
+      context: .
+      target: worker
+    stop_grace_period: 45s
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      INTERNAL_BLOCKS_LISTEN_URL: http://0.0.0.0:5081
+    volumes:
+      - worker-state:/app/state
+
+  api:
+    build:
+      context: .
+      target: api
+    stop_grace_period: 45s
+    depends_on:
+      worker:
+        condition: service_started
+    environment:
+      EnableSwagger: "true"
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      ConnectionStrings__Profiles: Data Source=/app/state/chat-profiles.db
+      InternalWorker__BaseUrl: http://worker:5081
+      Urls: http://0.0.0.0:8080
+    ports:
+      - "127.0.0.1:${CHAT_API_PORT:-5080}:8080"
+    volumes:
+      - api-state:/app/state
+
+volumes:
+  kafka-data:
+  worker-state:
+  api-state:

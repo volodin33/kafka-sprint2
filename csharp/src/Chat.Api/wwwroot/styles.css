@@ -1,0 +1,185 @@
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #1f2329;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --ok: #16a34a;
+  --warn: #d97706;
+  --err: #dc2626;
+  --border: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header { padding: 20px 24px 0; }
+header h1 { margin: 0 0 4px; font-size: 22px; }
+.hint { margin: 0; color: var(--muted); font-size: 14px; }
+
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 16px 24px;
+}
+
+@media (max-width: 900px) {
+  .panels { grid-template-columns: 1fr; }
+}
+
+.panel, .card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.panel { display: flex; flex-direction: column; min-height: 380px; }
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.who { display: flex; flex-direction: column; flex: 1; }
+.peer { color: var(--muted); font-size: 12px; }
+
+.status { font-size: 12px; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.status-on { background: #dcfce7; color: var(--ok); }
+.status-off { background: #fee2e2; color: var(--err); }
+.status-connecting { background: #fef3c7; color: var(--warn); }
+
+.history {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 160px;
+  max-height: 320px;
+}
+
+.msg { font-size: 14px; line-height: 1.4; }
+.msg-in { font-weight: 600; }
+.msg .meta { color: var(--muted); font-size: 12px; font-weight: 400; }
+.history-empty { color: var(--muted); font-size: 13px; }
+
+.blocks-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.send-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px 16px;
+}
+
+input[type="text"], input[type="number"], textarea {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+textarea {
+  resize: vertical;
+  font-family: inherit;
+  width: 100%;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button:hover { filter: brightness(1.08); }
+.block-btn { background: #374151; }
+.block-btn[data-blocked="1"] { background: var(--warn); }
+
+.common {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 0 24px 24px;
+}
+
+@media (max-width: 900px) {
+  .common { grid-template-columns: 1fr; }
+}
+
+.card { padding: 16px; }
+.card h2 { margin: 0 0 10px; font-size: 16px; }
+
+.dict-current { font-size: 14px; margin-bottom: 10px; color: var(--muted); }
+.dict-current strong { color: var(--text); }
+.chip {
+  display: inline-block;
+  background: #eef2ff;
+  color: #3730a3;
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin: 2px 2px;
+  font-size: 13px;
+}
+.dict-edit { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.dict-edit label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.dict-edit input[type="number"] { width: 90px; flex: none; }
+
+.log {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  background: #111827;
+  color: #e5e7eb;
+  border-radius: 8px;
+  padding: 10px;
+  height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.log .t { color: #9ca3af; margin-right: 6px; }
+.log-error { color: #fca5a5; }
+.log-ws { color: #93c5fd; }
+.log-http { color: #86efac; }
+.log-info { color: #e5e7eb; }
+
+.log-actions { display: flex; gap: 10px; margin-top: 10px; }
+.log-actions button { background: #4b5563; }
